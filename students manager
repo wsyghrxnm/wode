@@ -1,0 +1,117 @@
+import time
+class Student:
+    def __init__(self, student_id, name, score):
+        self.student_id = student_id
+        self.name = name
+        self.score = score
+
+    def to_string(self):
+        return f"{self.student_id}|{self.name}|{self.score}"
+
+    @staticmethod
+    def from_string(line):
+        parts = line.strip().split("|")
+        if len(parts) == 3:
+            return Student(parts[0], parts[1], parts[2])
+        return None
+
+    def __str__(self):
+        return f"学号：{self.student_id} | 姓名：{self.name} | 成绩：{self.score}"
+
+
+class StudentManager:
+    def __init__(self, filename="students.txt"):
+        self.filename = filename
+        self.student_list = []
+        self.load_from_file()
+    def load_from_file(self):
+        try:
+            with open(self.filename, "r", encoding="utf-8") as f:
+                for line in f:
+                    student = Student.from_string(line)
+                    if student:
+                        self.student_list.append(student)
+        except FileNotFoundError:
+            self.student_list = []
+
+    def save_to_file(self):
+        with open(self.filename, "w", encoding="utf-8") as f:
+            for student in self.student_list:
+                f.write(student.to_string() + "\n")
+
+    def add_student(self, student):
+        for stu in self.student_list:
+            if stu.student_id == student.student_id:
+                print("该学号已存在！")
+                return
+        self.student_list.append(student)
+        self.save_to_file()
+        print("添加成功！")
+
+    def show_all(self):
+        if not self.student_list:
+            print("暂无学生信息")
+            return
+        for stu in self.student_list:
+            print(stu)
+
+    def search_student(self, student_id):
+        for stu in self.student_list:
+            if stu.student_id == student_id:
+                print("\n查找结果：", stu)
+                return
+        print("未找到该学生")
+
+    def delete_student(self, student_id):
+        for i, stu in enumerate(self.student_list):
+            if stu.student_id == student_id:
+                del self.student_list[i]
+                self.save_to_file()
+                print("删除成功！")
+                return
+        print("未找到该学生")
+
+
+def main():
+    manager = StudentManager()
+    while True:
+        print("===== 学生成绩管理系统 =====")
+        print("1. 添加学生")
+        print("2. 查看所有学生")
+        print("3. 查找学生")
+        print("4. 删除学生")
+        print("0. 退出系统")
+        choice = input("请输入操作序号：")
+
+        if choice == "1":
+            sid = input("请输入学号：")
+            name = input("请输入姓名：")
+            score = input("请输入成绩：")
+            stu = Student(sid, name, score)
+            manager.add_student(stu)
+        elif choice == "2":
+            manager.show_all()
+        elif choice == "3":
+            sid = input("请输入要查找的学号：")
+            manager.search_student(sid)
+        elif choice == "4":
+            sid = input("请输入要删除的学号：")
+            manager.delete_student(sid)
+        elif choice == "0":
+            print("感谢使用，再见！")
+            break
+        else:
+            print("输入有误，请重新输入")
+        time.sleep(1)
+        judge = input("是否返回主菜单(0:不返回|1:返回)：")
+        if judge == "1":
+            pass
+        elif judge == "0":
+            print("感谢使用，再见！")
+            break
+        else:
+            print("输入有误，请重新输入")
+
+
+if __name__ == "__main__":
+    main()
