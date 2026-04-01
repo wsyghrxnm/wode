@@ -1,0 +1,9 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.5
+Flask-Session==0.5.0
+Werkzeug==2.3.6
+pytest==7.4.0
+pytest-cov==4.1.0
+coverage==7.2.7
+gunicorn==21.2.0
+python-dotenv==1.0.0
